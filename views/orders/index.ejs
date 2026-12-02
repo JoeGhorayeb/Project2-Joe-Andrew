@@ -1,23 +1,23 @@
 <%- include('../partials/header') %>
 <div class="title-row">
-    <h1>Orders</h1>
-    <a class="button" href="/orders/new">+ New order</a>
+  <h1><%= title %></h1>
+  <a class="button" href="/orders/new">+ New order</a>
 </div>
 <% if (orders.length === 0) { %>
-    <p class="muted">No orders yet.</p>
+  <p class="muted">No orders yet.</p>
 <% } else { %>
 <table>
-    <tr><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr>
-    <% orders.forEach(o => { %>
-    <tr>
-        <td><%= o.createdAt.toLocaleDateString() %></td>
-        <td><%= o.customer ? o.customer.name : '(deleted)' %></td>
-        <td><%= o.products.length %></td>
-        <td>$<%= o.products.reduce((sum, p) => sum + p.price, 0).toFixed(2) %></td>
-        <td><span class="badge <%= o.status %>"><%= o.status %></span></td>
-        <td><a href="/orders/<%= o._id %>">View</a></td>
-    </tr>
-    <% }) %>
+  <tr><th>Date</th><% if (user.role === "admin") { %><th>Customer</th><% } %><th>Items</th><th>Total</th><th>Status</th><th></th></tr>
+  <% orders.forEach(o => { %>
+  <tr>
+    <td><%= o.createdAt.toLocaleDateString() %></td>
+    <% if (user.role === "admin") { %><td><%- include('../partials/orderOwner', { o }) %></td><% } %>
+    <td><%= o.products.length %></td>
+    <td>$<%= o.products.reduce((sum, p) => sum + p.price, 0).toFixed(2) %></td>
+    <td><span class="badge <%= o.status %>"><%= o.status %></span></td>
+    <td><a href="/orders/<%= o._id %>">View</a></td>
+  </tr>
+  <% }) %>
 </table>
 <% } %>
 <%- include('../partials/footer') %>

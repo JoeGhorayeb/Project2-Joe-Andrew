@@ -17,7 +17,7 @@
   <% recentOrders.forEach(o => { %>
   <tr>
     <td><%= o.createdAt.toLocaleDateString() %></td>
-    <td><%= o.customer ? o.customer.name : "(deleted)" %></td>
+    <td><%- include("partials/orderOwner", { o }) %></td>
     <td><span class="badge <%= o.status %>"><%= o.status %></span></td>
     <td><a href="/orders/<%= o._id %>">View</a></td>
   </tr>

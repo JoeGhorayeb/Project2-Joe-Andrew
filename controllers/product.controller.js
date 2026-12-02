@@ -30,7 +30,10 @@ exports.index = async (req, res) => {
 exports.show = async (req, res) => {
   const product = await Product.findById(req.params.id);
   if (!product) return notFound(res);
-  const orders = await Order.find({ products: product._id }).sort({ createdAt: -1 }).populate("customer");
+  // only admins see which orders contain the product
+  const orders = req.user.role === "admin"
+    ? await Order.find({ products: product._id }).sort({ createdAt: -1 }).populate("customer").populate("user")
+    : [];
   res.render("products/show", { title: product.name, product, orders });
 };
 

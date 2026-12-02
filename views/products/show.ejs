@@ -19,6 +19,7 @@
     </dl>
 </div>
 
+<% if (user.role === "admin") { %>
 <h2>Orders containing this product (<%= orders.length %>)</h2>
 <% if (orders.length === 0) { %>
     <p class="muted">This product is not in any order.</p>
@@ -28,11 +29,14 @@
     <% orders.forEach(o => { %>
     <tr>
         <td><%= o.createdAt.toLocaleDateString() %></td>
-        <td><%= o.customer ? o.customer.name : '(deleted)' %></td>
+        <td><%- include('../partials/orderOwner', { o }) %></td>
         <td><span class="badge <%= o.status %>"><%= o.status %></span></td>
         <td><a href="/orders/<%= o._id %>">View</a></td>
     </tr>
     <% }) %>
 </table>
+<% } %>
+<% } else { %>
+<p><a class="button" href="/orders/new?product=<%= product._id %>">Order this product</a></p>
 <% } %>
 <%- include('../partials/footer') %>

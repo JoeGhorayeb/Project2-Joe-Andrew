@@ -26,13 +26,15 @@ seed.js        Demo accounts + sample data
 |-------|--------|
 | `/` Home | public |
 | `/login`, `/register`, `/logout` | public |
-| `/dashboard` | logged in |
-| `/customers`, `/products`, `/orders` (+ `/new`, `/:id`, `/:id/edit`) | logged in, see roles below |
-| `/admin` Admin panel (manage user roles / delete users) | admin only |
+| `/dashboard`, `/customers` | admin only |
+| `/products` | logged in (view). Create/edit/delete: admin only |
+| `/orders` | user: place orders and see own orders. admin: all orders, edit, delete |
+| `/admin` Admin panel: change roles, edit username + photo, delete users | admin only |
 
 ## Entities and relationships
 
-- **Customer → Order**: one-to-many (`order.customer`)
+- **Customer → Order**: one-to-many (`order.customer`, orders entered by an admin)
+- **User → Order**: one-to-many (`order.user`, orders placed by a logged in user)
 - **Order ↔ Product**: many-to-many (`order.products[]`)
 - Full CRUD for Customers, Products and Orders. The order form manages both relationships.
   A customer's page lists their orders, a product's page lists the orders that contain it.
@@ -45,8 +47,11 @@ seed.js        Demo accounts + sample data
 - `populateUser` verifies the token on every request and loads the user from MongoDB.
   `authenticateToken` redirects to `/login` when there is no valid token. `isAdmin` / `authorizeRoles` check the role.
 - Roles:
-  - **admin**: full CRUD on everything + admin panel.
-  - **user**: views everything, creates and edits customers and orders. Cannot delete or manage products.
+  - **admin**: full CRUD on everything, dashboard, admin panel (change a user's role, username and photo).
+  - **user**: can only browse products, place orders (always for their own account, status starts as pending)
+    and see their own orders. Logged in users land on `/products`, admins on `/dashboard`.
+- Profile photos are uploaded with **multer** (images only, max 1 MB) and stored in MongoDB, because Render's
+  disk is wiped on every deploy.
 - The first account registered becomes admin. The role is never taken from the form.
 
 ## Run locally

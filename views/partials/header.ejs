@@ -11,14 +11,18 @@
   <a href="/" class="brand">Clothes Store</a>
   <a href="/">Home</a>
   <% if (user) { %>
-    <a href="/dashboard">Dashboard</a>
-    <a href="/customers">Customers</a>
-    <a href="/products">Products</a>
-    <a href="/orders">Orders</a>
     <% if (user.role === "admin") { %>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/customers">Customers</a>
+      <a href="/products">Products</a>
+      <a href="/orders">Orders</a>
       <a href="/admin">Admin</a>
+    <% } else { %>
+      <a href="/products">Products</a>
+      <a href="/orders">My orders</a>
     <% } %>
     <span class="spacer"></span>
+    <%- include("avatar", { account: user, size: "small" }) %>
     <span class="muted"><%= user.username %> (<%= user.role %>)</span>
     <a href="/logout">Logout</a>
   <% } else { %>

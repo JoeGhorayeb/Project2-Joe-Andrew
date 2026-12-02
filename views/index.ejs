@@ -2,9 +2,16 @@
 <h1>Welcome to the Clothes Store</h1>
 <% if (user) { %>
   <p>Hello <strong><%= user.username %></strong>! You are logged in as <strong><%= user.role %></strong>.</p>
-  <p><a class="button" href="/dashboard">Go to the dashboard</a></p>
+  <% if (user.role === "admin") { %>
+    <p><a class="button" href="/dashboard">Go to the dashboard</a></p>
+  <% } else { %>
+    <p>
+      <a class="button" href="/products">Browse products</a>
+      <a class="button secondary" href="/orders">My orders</a>
+    </p>
+  <% } %>
 <% } else { %>
-  <p>Staff dashboard for managing customers, products and orders.</p>
+  <p>Browse our clothes and place orders online. Staff manage customers, products and orders from the dashboard.</p>
   <p>
     <a class="button" href="/login">Login</a>
     <a class="button secondary" href="/register">Register</a>

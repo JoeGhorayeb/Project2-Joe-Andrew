@@ -51,3 +51,9 @@ button.link { background: none; padding: 0; font-size: inherit; }
 
 .button.secondary { background: #6b7280; }
 footer { text-align: center; color: #9ca3af; font-size: 13px; padding: 24px 0; }
+
+.avatar { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; object-fit: cover; background: #9ca3af; color: #fff; font-weight: bold; }
+.avatar.small { width: 32px; height: 32px; font-size: 14px; }
+.avatar.large { width: 120px; height: 120px; font-size: 48px; }
+.profile-photo { margin-bottom: 16px; }
+form input[type=file] { display: block; margin-top: 4px; }

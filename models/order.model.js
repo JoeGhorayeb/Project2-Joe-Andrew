@@ -2,8 +2,10 @@ const mongoose = require("mongoose");
 
 const orderSchema = new mongoose.Schema(
   {
-    // One-to-many: one customer has many orders
-    customer: { type: mongoose.Schema.Types.ObjectId, ref: "Customer", required: [true, "Customer is required"] },
+    // One-to-many: one customer has many orders (orders entered by an admin)
+    customer: { type: mongoose.Schema.Types.ObjectId, ref: "Customer" },
+    // One-to-many: one user account has many orders (orders placed by a logged in user)
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
     // Many-to-many: an order has many products, a product appears in many orders
     products: {
       type: [{ type: mongoose.Schema.Types.ObjectId, ref: "Product" }],
@@ -17,5 +19,10 @@ const orderSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+// every order must belong to a customer or to a user account
+orderSchema.pre("validate", function () {
+  if (!this.customer && !this.user) this.invalidate("customer", "Customer is required");
+});
 
 module.exports = mongoose.model("Order", orderSchema);

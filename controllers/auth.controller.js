@@ -19,8 +19,12 @@ function setTokenCookie(res, user) {
   });
 }
 
+// admins land on the dashboard, normal users on the product catalog
+const homeFor = (user) => (user.role === "admin" ? "/dashboard" : "/products");
+exports.homeFor = homeFor;
+
 exports.showLogin = (req, res) => {
-  if (req.user) return res.redirect("/dashboard");
+  if (req.user) return res.redirect(homeFor(req.user));
   res.render("auth/login", { title: "Login", error: null, form: {} });
 };
 
@@ -35,11 +39,11 @@ exports.login = async (req, res) => {
   }
 
   setTokenCookie(res, user);
-  res.redirect("/dashboard");
+  res.redirect(homeFor(user));
 };
 
 exports.showRegister = (req, res) => {
-  if (req.user) return res.redirect("/dashboard");
+  if (req.user) return res.redirect(homeFor(req.user));
   res.render("auth/register", { title: "Register", error: null, form: {} });
 };
 
@@ -53,7 +57,7 @@ exports.register = async (req, res) => {
     const role = (await User.countDocuments()) === 0 ? "admin" : "user";
     const user = await User.create({ username, password, role });
     setTokenCookie(res, user);
-    res.redirect("/dashboard");
+    res.redirect(homeFor(user));
   } catch (err) {
     res.status(400).render("auth/register", { title: "Register", error: errorMessage(err), form });
   }

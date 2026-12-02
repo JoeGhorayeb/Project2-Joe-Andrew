@@ -23,6 +23,11 @@ const userSchema = new mongoose.Schema(
       select: false,
     },
     role: { type: String, enum: ["admin", "user"], default: "user" },
+    // profile photo stored in MongoDB (Render's disk is wiped on every deploy, so files would be lost)
+    photo: {
+      data: { type: Buffer, select: false },
+      contentType: String,
+    },
   },
   { timestamps: true }
 );
