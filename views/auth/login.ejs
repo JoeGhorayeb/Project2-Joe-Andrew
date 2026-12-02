@@ -1,0 +1,12 @@
+<%- include("../partials/header") %>
+<div class="narrow">
+  <h1>Login</h1>
+  <%- include("../partials/error") %>
+  <form method="POST" action="/login">
+    <label>Username <input type="text" name="username" value="<%= form.username || '' %>" required autofocus></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button type="submit">Login</button>
+  </form>
+  <p>No account? <a href="/register">Register</a></p>
+</div>
+<%- include("../partials/footer") %>

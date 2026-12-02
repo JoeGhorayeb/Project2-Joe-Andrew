@@ -1,0 +1,13 @@
+<%- include("../partials/header") %>
+<div class="narrow">
+  <h1>Register</h1>
+  <%- include("../partials/error") %>
+  <form method="POST" action="/register">
+    <label>Username <input type="text" name="username" value="<%= form.username || '' %>" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" required autofocus></label>
+    <label>Password <input type="password" name="password" minlength="6" required></label>
+    <label>Confirm password <input type="password" name="confirmPassword" minlength="6" required></label>
+    <button type="submit">Create account</button>
+  </form>
+  <p>Already registered? <a href="/login">Login</a></p>
+</div>
+<%- include("../partials/footer") %>

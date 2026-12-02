@@ -1,0 +1,13 @@
+<%- include("partials/header") %>
+<h1>Welcome to the Clothes Store</h1>
+<% if (user) { %>
+  <p>Hello <strong><%= user.username %></strong>! You are logged in as <strong><%= user.role %></strong>.</p>
+  <p><a class="button" href="/dashboard">Go to the dashboard</a></p>
+<% } else { %>
+  <p>Staff dashboard for managing customers, products and orders.</p>
+  <p>
+    <a class="button" href="/login">Login</a>
+    <a class="button secondary" href="/register">Register</a>
+  </p>
+<% } %>
+<%- include("partials/footer") %>
