@@ -22,8 +22,10 @@
       <a href="/orders">My orders</a>
     <% } %>
     <span class="spacer"></span>
-    <%- include("avatar", { account: user, size: "small" }) %>
-    <span class="muted"><%= user.username %> (<%= user.role %>)</span>
+    <a href="/profile" class="profile-link" title="My account">
+      <%- include("avatar", { account: user, size: "small" }) %>
+      <span><%= user.username %> (<%= user.role %>)</span>
+    </a>
     <a href="/logout">Logout</a>
   <% } else { %>
     <span class="spacer"></span>

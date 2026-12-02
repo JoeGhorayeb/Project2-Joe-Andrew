@@ -57,3 +57,7 @@ footer { text-align: center; color: #9ca3af; font-size: 13px; padding: 24px 0; }
 .avatar.large { width: 120px; height: 120px; font-size: 48px; }
 .profile-photo { margin-bottom: 16px; }
 form input[type=file] { display: block; margin-top: 4px; }
+nav .profile-link { display: inline-flex; align-items: center; gap: 8px; color: #cbd5e1; }
+nav .profile-link:hover span { text-decoration: underline; }
+.account-info { display: flex; gap: 24px; align-items: center; margin-bottom: 24px; }
+.success { background: #d1fae5; color: #065f46; padding: 8px 12px; border-radius: 4px; }

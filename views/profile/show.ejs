@@ -1,0 +1,31 @@
+<%- include("../partials/header") %>
+<div class="narrow">
+  <h1>My account</h1>
+  <% if (saved) { %><p class="success">Your account was updated.</p><% } %>
+  <%- include("../partials/error") %>
+
+  <div class="account-info">
+    <%- include("../partials/avatar", { account, size: "large" }) %>
+    <dl>
+      <dt>Username</dt><dd><%= user.username %></dd>
+      <dt>Role</dt><dd><%= account.role %></dd>
+      <dt>Joined</dt><dd><%= account.createdAt.toLocaleDateString() %></dd>
+    </dl>
+  </div>
+
+  <h2>Edit account</h2>
+  <form action="/profile" method="POST" enctype="multipart/form-data">
+    <label>Username
+      <input type="text" name="username" value="<%= account.username %>" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" required>
+    </label>
+    <label>Photo (PNG, JPG, GIF or WEBP, max 1 MB)
+      <input type="file" name="photo" accept="image/png,image/jpeg,image/gif,image/webp">
+    </label>
+    <% if (account.photo && account.photo.contentType) { %>
+      <label class="check"><input type="checkbox" name="removePhoto" value="1"> Remove current photo</label>
+    <% } %>
+    <p><button type="submit">Save</button></p>
+  </form>
+  <p class="muted">Your role can only be changed by an admin.</p>
+</div>
+<%- include("../partials/footer") %>

@@ -19,6 +19,7 @@ app.use("/", require("./routes/auth.routes"));
 app.use("/customers", require("./routes/customer.routes"));
 app.use("/products", require("./routes/product.routes"));
 app.use("/orders", require("./routes/order.routes"));
+app.use("/profile", require("./routes/profile.routes"));
 app.use("/admin", require("./routes/admin.routes"));
 
 // 404

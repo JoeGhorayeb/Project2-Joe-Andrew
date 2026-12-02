@@ -29,7 +29,8 @@ seed.js        Demo accounts + sample data
 | `/dashboard`, `/customers` | admin only |
 | `/products` | logged in (view). Create/edit/delete: admin only |
 | `/orders` | user: place orders and see own orders. admin: all orders, edit, delete |
-| `/admin` Admin panel: change roles, edit username + photo, delete users | admin only |
+| `/profile` My account: change own username and photo (click your picture/name in the nav bar) | logged in |
+| `/admin` Admin panel: change roles, delete users | admin only |
 
 ## Entities and relationships
 
@@ -47,9 +48,10 @@ seed.js        Demo accounts + sample data
 - `populateUser` verifies the token on every request and loads the user from MongoDB.
   `authenticateToken` redirects to `/login` when there is no valid token. `isAdmin` / `authorizeRoles` check the role.
 - Roles:
-  - **admin**: full CRUD on everything, dashboard, admin panel (change a user's role, username and photo).
+  - **admin**: full CRUD on everything, dashboard, admin panel (change user roles, delete users).
   - **user**: can only browse products, place orders (always for their own account, status starts as pending)
     and see their own orders. Logged in users land on `/products`, admins on `/dashboard`.
+- Every user edits their own username and photo on `/profile` (the role cannot be changed there).
 - Profile photos are uploaded with **multer** (images only, max 1 MB) and stored in MongoDB, because Render's
   disk is wiped on every deploy.
 - The first account registered becomes admin. The role is never taken from the form.

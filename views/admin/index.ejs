@@ -1,6 +1,6 @@
 <%- include("../partials/header") %>
 <h1>Admin Panel</h1>
-<p class="muted">Restricted area for admins only. <strong>admin</strong>: full access (dashboard, customers, products, all orders, user management). <strong>user</strong>: can only browse products, place orders and see their own orders.</p>
+<p class="muted">Restricted area for admins only. <strong>admin</strong>: full access (dashboard, customers, products, all orders, user roles). <strong>user</strong>: can only browse products, place orders and see their own orders.</p>
 <table>
   <tr><th></th><th>Username</th><th>Role</th><th>Joined</th><th></th></tr>
   <% users.forEach(u => { %>
@@ -21,7 +21,6 @@
     </td>
     <td><%= u.createdAt.toLocaleDateString() %></td>
     <td>
-      <a class="button" href="/admin/users/<%= u._id %>/edit">Edit</a>
       <% if (String(u._id) !== String(user._id)) { %>
       <form action="/admin/users/<%= u._id %>/delete" method="POST" class="inline" onsubmit="return confirm('Delete this account?')">
         <button type="submit" class="danger">Delete</button>

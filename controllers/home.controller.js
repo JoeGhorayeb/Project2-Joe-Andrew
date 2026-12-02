@@ -13,7 +13,7 @@ exports.dashboard = async (req, res) => {
     Customer.countDocuments(),
     Product.countDocuments(),
     Order.countDocuments(),
-    Order.find().sort({ createdAt: -1 }).limit(5).populate("customer"),
+    Order.find().sort({ createdAt: -1 }).limit(5).populate("customer").populate("user"),
     Product.find({ stock: { $lt: 5 } }).sort({ stock: 1 }).limit(5),
   ]);
   res.render("dashboard", { title: "Dashboard", counts: { customers, products, orders }, recentOrders, lowStock });
