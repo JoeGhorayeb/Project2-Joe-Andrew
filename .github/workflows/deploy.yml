@@ -26,4 +26,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Render deploy
-        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::Secret RENDER_DEPLOY_HOOK_URL is missing (GitHub repo > Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+          curl -fsS -X POST "$HOOK" && echo "Render deploy triggered"
