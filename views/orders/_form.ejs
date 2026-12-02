@@ -1,0 +1,31 @@
+<%- include('../partials/error') %>
+<% const selected = (order.products || []).map(String); %>
+<form action="<%= action %>" method="POST">
+    <label>Customer
+        <select name="customer" required>
+            <option value="">-- choose a customer --</option>
+            <% customers.forEach(c => { %>
+                <option value="<%= c._id %>" <%= String(order.customer) === String(c._id) ? 'selected' : '' %>><%= c.name %> (<%= c.email %>)</option>
+            <% }) %>
+        </select>
+    </label>
+    <fieldset>
+        <legend>Products in this order</legend>
+        <% if (products.length === 0) { %><p class="muted">No products exist yet.</p><% } %>
+        <% products.forEach(p => { %>
+            <label class="check">
+                <input type="checkbox" name="products" value="<%= p._id %>" <%= selected.includes(String(p._id)) ? 'checked' : '' %>>
+                <%= p.name %> - $<%= p.price.toFixed(2) %>
+            </label>
+        <% }) %>
+    </fieldset>
+    <label>Status
+        <select name="status">
+            <% ['pending', 'shipped', 'delivered', 'cancelled'].forEach(s => { %>
+                <option value="<%= s %>" <%= order.status === s ? 'selected' : '' %>><%= s %></option>
+            <% }) %>
+        </select>
+    </label>
+    <button type="submit">Save</button>
+    <a href="<%= cancel %>">Cancel</a>
+</form>

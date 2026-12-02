@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<p><a href="/orders">&larr; All orders</a></p>
+<div class="title-row">
+    <h1>Order details</h1>
+    <div>
+        <a class="button" href="/orders/<%= order._id %>/edit">Edit</a>
+        <%- include('../partials/deleteButton', { action: `/orders/${order._id}/delete` }) %>
+    </div>
+</div>
+<dl>
+    <dt>Customer</dt>
+    <dd><% if (order.customer) { %><a href="/customers/<%= order.customer._id %>"><%= order.customer.name %></a><% } else { %>(deleted)<% } %></dd>
+    <dt>Status</dt><dd><span class="badge <%= order.status %>"><%= order.status %></span></dd>
+    <dt>Created</dt><dd><%= order.createdAt.toLocaleString() %></dd>
+</dl>
+
+<h2>Products</h2>
+<table>
+    <tr><th>Name</th><th>Category</th><th>Price</th></tr>
+    <% order.products.forEach(p => { %>
+    <tr>
+        <td><a href="/products/<%= p._id %>"><%= p.name %></a></td>
+        <td><%= p.category %></td>
+        <td>$<%= p.price.toFixed(2) %></td>
+    </tr>
+    <% }) %>
+    <tr><th colspan="2">Total</th><th>$<%= order.products.reduce((sum, p) => sum + p.price, 0).toFixed(2) %></th></tr>
+</table>
+<%- include('../partials/footer') %>

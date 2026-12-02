@@ -1,0 +1,6 @@
+<%- include('../partials/header') %>
+<div class="narrow">
+    <h1>Edit order</h1>
+    <%- include('_form', { action: `/orders/${order._id}/edit`, cancel: `/orders/${order._id}` }) %>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+<div class="title-row">
+    <h1>Products</h1>
+    <% if (user.role === 'admin') { %><a class="button" href="/products/new">+ New product</a><% } %>
+</div>
+<form method="GET" action="/products" class="filters">
+    Category:
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All</option>
+        <% ['men', 'women', 'unisex'].forEach(cat => { %>
+            <option value="<%= cat %>" <%= category === cat ? 'selected' : '' %>><%= cat %></option>
+        <% }) %>
+    </select>
+</form>
+<% if (products.length === 0) { %>
+    <p class="muted">No products found.</p>
+<% } else { %>
+<table>
+    <tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>
+    <% products.forEach(p => { %>
+    <tr>
+        <td><% if (p.image) { %><img class="thumb" src="/images/<%= p.image %>" alt=""><% } %></td>
+        <td><%= p.name %></td>
+        <td><%= p.category %></td>
+        <td>$<%= p.price.toFixed(2) %></td>
+        <td><%= p.stock %></td>
+        <td><a href="/products/<%= p._id %>">View</a></td>
+    </tr>
+    <% }) %>
+</table>
+<% } %>
+<%- include('../partials/footer') %>

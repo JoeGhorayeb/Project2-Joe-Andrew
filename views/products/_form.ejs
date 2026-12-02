@@ -1,0 +1,29 @@
+<%- include('../partials/error') %>
+<form action="<%= action %>" method="POST">
+    <label>Name <input type="text" name="name" value="<%= product.name || '' %>" required></label>
+    <label>Price <input type="number" name="price" step="0.01" min="0" value="<%= product.price ?? '' %>" required></label>
+    <label>Category
+        <select name="category" required>
+            <% ['men', 'women', 'unisex'].forEach(cat => { %>
+                <option value="<%= cat %>" <%= product.category === cat ? 'selected' : '' %>><%= cat %></option>
+            <% }) %>
+        </select>
+    </label>
+    <fieldset>
+        <legend>Sizes</legend>
+        <% ['XS', 'S', 'M', 'L', 'XL'].forEach(size => { %>
+            <label class="check"><input type="checkbox" name="sizes" value="<%= size %>" <%= (product.sizes || []).includes(size) ? 'checked' : '' %>> <%= size %></label>
+        <% }) %>
+    </fieldset>
+    <label>Stock <input type="number" name="stock" min="0" value="<%= product.stock ?? 0 %>"></label>
+    <label>Image
+        <select name="image">
+            <option value="">(none)</option>
+            <% images.forEach(img => { %>
+                <option value="<%= img %>" <%= product.image === img ? 'selected' : '' %>><%= img %></option>
+            <% }) %>
+        </select>
+    </label>
+    <button type="submit">Save</button>
+    <a href="<%= cancel %>">Cancel</a>
+</form>

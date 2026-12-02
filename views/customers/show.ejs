@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<p><a href="/customers">&larr; All customers</a></p>
+<div class="title-row">
+    <h1><%= customer.name %></h1>
+    <div>
+        <a class="button" href="/customers/<%= customer._id %>/edit">Edit</a>
+        <%- include('../partials/deleteButton', { action: `/customers/${customer._id}/delete` }) %>
+    </div>
+</div>
+<dl>
+    <dt>Email</dt><dd><%= customer.email %></dd>
+    <dt>Phone</dt><dd><%= customer.phone || '-' %></dd>
+    <dt>Address</dt><dd><%= customer.address || '-' %></dd>
+</dl>
+
+<div class="title-row">
+    <h2>Orders (<%= orders.length %>)</h2>
+    <a class="button" href="/orders/new?customer=<%= customer._id %>">+ New order for this customer</a>
+</div>
+<% if (orders.length === 0) { %>
+    <p class="muted">This customer has no orders.</p>
+<% } else { %>
+<table>
+    <tr><th>Date</th><th>Products</th><th>Status</th><th></th></tr>
+    <% orders.forEach(o => { %>
+    <tr>
+        <td><%= o.createdAt.toLocaleDateString() %></td>
+        <td><%= o.products.map(p => p.name).join(', ') %></td>
+        <td><span class="badge <%= o.status %>"><%= o.status %></span></td>
+        <td><a href="/orders/<%= o._id %>">View</a></td>
+    </tr>
+    <% }) %>
+</table>
+<% } %>
+<%- include('../partials/footer') %>

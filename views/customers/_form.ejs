@@ -1,0 +1,9 @@
+<%- include('../partials/error') %>
+<form action="<%= action %>" method="POST">
+    <label>Name <input type="text" name="name" value="<%= customer.name || '' %>" required></label>
+    <label>Email <input type="email" name="email" value="<%= customer.email || '' %>" required></label>
+    <label>Phone <input type="text" name="phone" value="<%= customer.phone || '' %>"></label>
+    <label>Address <input type="text" name="address" value="<%= customer.address || '' %>"></label>
+    <button type="submit">Save</button>
+    <a href="<%= cancel %>">Cancel</a>
+</form>
