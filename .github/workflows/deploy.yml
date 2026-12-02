@@ -1,0 +1,29 @@
+# CI/CD: on every push to main -> install + check the app (CI), then trigger a Render redeploy (CD).
+# Setup:
+#   1. Render: service Settings -> Auto-Deploy: Off, copy the "Deploy Hook" URL.
+#   2. GitHub: Settings -> Secrets and variables -> Actions -> New secret RENDER_DEPLOY_HOOK_URL.
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render deploy
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"

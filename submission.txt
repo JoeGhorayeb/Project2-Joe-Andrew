@@ -1,0 +1,9 @@
+CSC456 - Project 2: Clothes Store (Full-Stack MVC with Authentication)
+
+Team members:
+- Joe Ghorayeb   - ID: __________
+- Andrew Akiki   - ID: __________
+
+GitHub repository (public): https://github.com/__________/__________
+Live Render URL:            https://__________.onrender.com
+MongoDB Atlas URI:          mongodb+srv://<user>:<password>@<cluster>.mongodb.net/clothes_store_db
