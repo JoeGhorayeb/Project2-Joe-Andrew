@@ -1,0 +1,26 @@
+{
+  "name": "clothes-store",
+  "version": "1.0.0",
+  "description": "CSC456 Project 2 - Clothes store full-stack MVC app (Express, MongoDB, EJS, JWT)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed.js",
+    "test": "node -e \"require('./app'); console.log('App loads OK'); process.exit(0)\""
+  },
+  "author": "Joe Ghorayeb, Andrew Akiki",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.11.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
